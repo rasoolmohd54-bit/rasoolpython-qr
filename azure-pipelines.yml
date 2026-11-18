@@ -1,0 +1,38 @@
+trigger:
+  branches:
+    include:
+      - main
+
+jobs:
+  - job: Job_1
+    displayName: Agent job 1
+    pool:
+      vmImage: ubuntu-latest
+
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: UsePythonVersion@0
+        displayName: Use Python 3.12
+        inputs:
+          versionSpec: "3.12"
+
+      - task: Bash@3
+        displayName: Install application dependencies
+        inputs:
+          targetType: inline
+          script: |
+            python -m venv antenv
+            source antenv/bin/activate
+            python -m pip install --upgrade pip
+            pip install -r ./requirements.txt
+
+      - task: ArchiveFiles@2
+        displayName: Archive files
+        inputs:
+          rootFolderOrFile: $(System.DefaultWorkingDirectory)
+          includeRootFolder: false
+
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish Artifact: drop'
