@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: rasool cicd
+  name: rasool
   annotations:
     seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: rasool cicd
+      app: rasool
   template:
     metadata:
       labels:
-        app: rasool cicd
+        app: rasool
     spec:
       containers:
-        - name: rasool cicd
+        - name: rasool
           image: skillitacr20261109.azurecr.io/dev_python-qr:latest
           imagePullPolicy: Always
           securityContext:
@@ -40,11 +40,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: rasool cicd
+  name: rasool
 spec:
   type: ClusterIP
   selector:
-    app: rasool cicd
+    app: rasool
   ports:
     - port: 5000
       targetPort: 5000
